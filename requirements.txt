@@ -1,0 +1,8 @@
+langchain-gigachat==0.3.12
+langchain==0.3.27
+langchain-community==0.3.29
+python_dotenv==1.1.1
+langchain-experimental==0.3.4
+langchain-chroma>=0.1.2
+jq==1.10.0
+langchain-huggingface==0.3.1

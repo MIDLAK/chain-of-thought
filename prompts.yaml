@@ -1,0 +1,45 @@
+# prompts.yaml
+baseline:
+  description: "Базовая установка"
+  template: |
+    Ответь на следующий вопрос. Избегай лишних деталей.
+    
+    Question: {query}
+    
+    Answer:
+
+verification_questions:
+  description: "Составление вопросов для проверки корректности базового ответа"
+  template: |
+    Твоя задача: составить от 2 до 4
+    вопросов, ответы на которые позволят убедиться в корректности исходного
+    ответа (Baseline Response) на вопрос (Actual Question).
+    Начинай каждый вопрос с новой строки.
+    ВАЖНО: не задавай вопросы, ответы на которые не помогут проверить
+    или скорректировать Baseline Response.
+
+    Actual Question: {query}
+    Baseline Reponse: {base_response}
+
+Final Verification Questions:
+
+verification_answer:
+  description: "Ответы на проверочные вопросы"
+  template: "{input}"
+
+final_answer:
+  description: "Финальный ответ после анализа Verification Q&A"
+  template: |
+    Тебе будут даны `Original Query` и `Baseline Answer`
+    проанализируй `Verification Questions & Answers`, чтобы скорректировать
+    `Baseline Answer` и дать максимально корректный ответ Final Refined Answer
+    ВАЖНО: не включай в ответ лишнюю информацию, не отвечающую на вопрос Original Query!
+
+    Original Query: {query}
+    Baseline Answer: {base_response}
+
+    Verification Questions & Answer Pairs: 
+    {verification_answers}
+
+
+Final Refined Answer:
